@@ -1,0 +1,12 @@
+.upstream/
+.DS_Store
+build/
+DerivedData/
+.gradle/
+.kotlin/
+local.properties
+Local.xcconfig
+*.jks
+node_modules/
+.sim-udid
+.sim-ui-udid

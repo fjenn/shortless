@@ -1,0 +1,7 @@
+<!-- brand/icon.svg, scaled to the part of an adaptive icon that is always visible. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF141411" android:pathData="M39.516,34.312h28.969a4.219,4.219 0 0,1 4.219,4.219v10.547a4.219,4.219 0 0,1 -4.219,4.219h-28.969a4.219,4.219 0 0,1 -4.219,-4.219v-10.547a4.219,4.219 0 0,1 4.219,-4.219z" />
+    <path android:fillColor="#FF141411" android:pathData="M39.516,56.812h28.969a4.219,4.219 0 0,1 4.219,4.219v0.422a4.219,4.219 0 0,1 -4.219,4.219h-28.969a4.219,4.219 0 0,1 -4.219,-4.219v-0.422a4.219,4.219 0 0,1 4.219,-4.219z" />
+    <path android:fillColor="#FF141411" android:pathData="M36.562,71.156h34.875a1.266,1.266 0 0,1 1.266,1.266v0a1.266,1.266 0 0,1 -1.266,1.266h-34.875a1.266,1.266 0 0,1 -1.266,-1.266v0a1.266,1.266 0 0,1 1.266,-1.266z" />
+</vector>
