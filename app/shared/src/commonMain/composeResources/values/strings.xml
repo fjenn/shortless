@@ -66,7 +66,7 @@
     <string name="custom_block_note">Regular expressions, one per line, matched against the path and query of a page (for example %1$s). Matching pages never open.</string>
     <string name="custom_invalid">Not a valid pattern: %1$s</string>
     <string name="welcome_intro_title">Your apps,\nwithout the feed\nthat never ends.</string>
-    <string name="welcome_line_gone">Reels, Shorts and recommendations are gone.</string>
+    <string name="welcome_line_gone">Reels, Shorts and suggested posts are gone.</string>
     <string name="welcome_line_stays">Messages, stories and the people you follow stay.</string>
     <string name="welcome_line_private">You sign in on the sites themselves. Nothing is sent to us.</string>
     <string name="welcome_choose_title">Which ones\ndo you use?</string>

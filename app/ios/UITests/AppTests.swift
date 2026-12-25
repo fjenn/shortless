@@ -62,7 +62,8 @@ final class AppTests: FlowTests {
         shot("home-all")
     }
 
-    func testHistory() {
+    /// A week of made-up minutes.
+    private func seedWeek() {
         func day(_ ago: Int) -> String {
             let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
             return f.string(from: Calendar.current.date(byAdding: .day, value: -ago, to: .now)!)
@@ -70,6 +71,10 @@ final class AppTests: FlowTests {
         let days = [0: (1500, 900), 1: (3000, 1260), 2: (600, 0), 3: (4200, 2400), 5: (1800, 600), 6: (2700, 300)]
         let json = days.map { "\"\(day($0.key))\":{\"instagram\":\($0.value.0),\"youtube\":\($0.value.1)}" }.joined(separator: ",")
         app.launchArguments += ["-usage.days", "\"" + "{\(json)}".replacingOccurrences(of: "\"", with: "\\\"") + "\""]
+    }
+
+    func testHistory() {
+        seedWeek()
         app.launch()
         app.buttons.matching(NSPredicate(format: "label CONTAINS 'on social apps today'")).firstMatch.tap()
         let yesterday = app.buttons["Yesterday, 1h 11m"]
@@ -79,6 +84,24 @@ final class AppTests: FlowTests {
         yesterday.tap()
         sleep(1)
         shot("history-yesterday")
+    }
+
+    /// The pictures for the App Store and opena.tech: only our own screens, nobody's account.
+    func testStorePictures() {
+        seedWeek()
+        for id in ["facebook", "x", "snapchat"] { app.launchArguments += ["-app.\(id).shown", "YES"] }
+        app.launch()
+        XCTAssertTrue(app.buttons["Snapchat"].waitForExistence(timeout: 5))
+        sleep(1)
+        shot("store-home")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS 'on social apps today'")).firstMatch.tap()
+        sleep(2)
+        shot("store-time")
+        back()
+        app.buttons["Filters and settings"].tap()
+        app.buttons["Instagram"].tap()
+        sleep(1)
+        shot("store-filters")
     }
 
     func testAddAndRemoveAnApp() {

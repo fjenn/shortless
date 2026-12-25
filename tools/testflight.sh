@@ -9,6 +9,8 @@ cd "$(dirname "$0")/.."
 export JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@21}" ANDROID_HOME="${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools}"
 ID=tech.opena.sanscroll
 OUT="$PWD/build/testflight"; ARCHIVE="$OUT/Sanscroll.xcarchive"; mkdir -p "$OUT"
+# STORE=1: a build that may also go to the App Store. Without it Apple keeps it to internal testers for good.
+INTERNAL=$([ "${STORE:-}" = 1 ] && echo false || echo true)
 asc() { ruby tools/asc-api.rb "$@"; }
 get() { ruby -rjson -e "d=JSON.parse(STDIN.read)['data']; $1"; }
 signed() { xcodebuild "$@" -allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER"; }
@@ -30,7 +32,7 @@ upload)
 <plist version="1.0"><dict>
 <key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string>
 <key>teamID</key><string>$TEAM_ID</string><key>signingStyle</key><string>automatic</string>
-<key>testFlightInternalTestingOnly</key><true/><key>manageAppVersionAndBuildNumber</key><false/>
+<key>testFlightInternalTestingOnly</key><$INTERNAL/><key>manageAppVersionAndBuildNumber</key><false/>
 </dict></plist>
 P
   signed -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$OUT/options.plist" -exportPath "$OUT/export" > "$OUT/export.log" 2>&1 ||
