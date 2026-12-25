@@ -131,11 +131,17 @@ final class AppTests: FlowTests {
     func testPrivacyIsInTheAppAndHelpOpensASheet() {
         app.launch()
         app.buttons["Filters and settings"].tap()
-        XCTAssertTrue(named("Version 1.0").waitForExistence(timeout: 5))
+        XCTAssertTrue(named("Version 1.1").waitForExistence(timeout: 5))
         while !named("Privacy").exists || !named("Privacy").isHittable { app.swipeUp() }
+        let count = app.switches["Count my use"]
+        while !count.exists || !count.isHittable { app.swipeUp() }
+        XCTAssertEqual(count.value as? String, "1")
+        count.tap()
+        XCTAssertEqual(count.value as? String, "0")
+        count.tap()
         shot("settings-about")
         named("Privacy").tap()
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'We receive nothing about you'")).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'We count how many people use Shortless'")).firstMatch.waitForExistence(timeout: 5))
         sleep(1)
         shot("privacy")
         back()

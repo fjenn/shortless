@@ -29,6 +29,7 @@ class AppModel(val os: Os) {
     private var lastUrls = mutableMapOf<String, String>()
     val settings = AppSettings(os.prefs)
     val usage = UsageStore(os.prefs)
+    private val useCount = UseCount(os, settings)
 
     private val sessions = mutableStateMapOf<String, WebSession>()
 
@@ -47,6 +48,12 @@ class AppModel(val os: Os) {
             updater.startedWell()
             updater.check(book)
         }
+    }
+
+    /** The app is in front. */
+    fun inFront() {
+        usage.refresh()
+        scope.launch { useCount.count() }
     }
 
     fun session(platform: Platform): WebSession {

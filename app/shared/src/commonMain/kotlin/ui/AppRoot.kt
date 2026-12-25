@@ -83,8 +83,8 @@ fun App(model: AppModel) = SanscrollTheme {
         model.asked = null
         open(platform)
     }
-    LifecycleResumeEffect(Unit) {
-        model.usage.refresh()
+    LifecycleResumeEffect(settings.welcomed) {
+        model.inFront()
         onPauseOrDispose {}
     }
 

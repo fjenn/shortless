@@ -19,6 +19,9 @@ interface Os {
 
     val prefs: Prefs
 
+    /** "ios" or "android" */
+    val name: String
+
     /** A file of core/assets. */
     fun asset(name: String): String
     fun readFile(name: String): ByteArray?
@@ -26,6 +29,9 @@ interface Os {
     /** Replaces the file in one step, so it is never half written. */
     fun writeFile(name: String, bytes: ByteArray)
     suspend fun fetch(url: String, maxBytes: Int): ByteArray?
+
+    /** Sends JSON; whether the server took it. */
+    suspend fun post(url: String, json: String): Boolean
     fun isSigned(data: ByteArray, signature: ByteArray, publicKey: ByteArray): Boolean
 
     fun newPage(spec: PageSpec, events: PageEvents): Page

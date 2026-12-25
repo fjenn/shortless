@@ -29,6 +29,15 @@ class AppSettings(private val store: Prefs) {
         store.putBoolean("welcomed", true)
     }
 
+    /** Whether [UseCount] may say the app was used. */
+    var countUse by mutableStateOf(store.getBoolean("count.on", true))
+        private set
+
+    fun allowCount(allowed: Boolean) {
+        countUse = allowed
+        store.putBoolean("count.on", allowed)
+    }
+
     // Apps on the home screen
 
     fun isShown(platform: Platform): Boolean {

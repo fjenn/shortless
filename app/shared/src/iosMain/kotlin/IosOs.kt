@@ -31,6 +31,7 @@ import platform.Foundation.NSBundle
 import platform.Foundation.NSData
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSHTTPURLResponse
+import platform.Foundation.NSMutableURLRequest
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSProcessInfo
@@ -43,8 +44,12 @@ import platform.Foundation.NSUserDefaults
 import platform.Foundation.NSUserDomainMask
 import platform.Foundation.NSValue
 import platform.Foundation.create
+import platform.Foundation.dataTaskWithRequest
 import platform.Foundation.dataTaskWithURL
 import platform.Foundation.dataWithContentsOfURL
+import platform.Foundation.setHTTPBody
+import platform.Foundation.setHTTPMethod
+import platform.Foundation.setValue
 import platform.Foundation.stringWithContentsOfFile
 import platform.Foundation.writeToURL
 import platform.UIKit.CGRectValue
@@ -138,6 +143,7 @@ private class IosOs(private val web: IosWeb) : Os {
     private val defaults = NSUserDefaults.standardUserDefaults
     override val debug = kotlin.native.Platform.isDebugBinary
     override val updateWebEngine = null
+    override val name = "ios"
 
     /** How much of the screen the keyboard covers from below, once it has finished moving. */
     private var keyboard by mutableStateOf(0.0)
@@ -195,6 +201,20 @@ private class IosOs(private val web: IosWeb) : Os {
             val ok = (response as? NSHTTPURLResponse)?.statusCode == 200L && data != null && data.length <= maxBytes.toULong()
             next.resume(if (ok) data.toByteArray() else null)
         }
+        next.invokeOnCancellation { task.cancel() }
+        task.resume()
+        session.finishTasksAndInvalidate()
+    }
+
+    override suspend fun post(url: String, json: String): Boolean = suspendCancellableCoroutine { next ->
+        val request = NSMutableURLRequest(uRL = NSURL(string = url)).apply {
+            setHTTPMethod("POST")
+            setValue("application/json", forHTTPHeaderField = "Content-Type")
+            setHTTPBody(json.encodeToByteArray().toNSData())
+            setTimeoutInterval(15.0)
+        }
+        val session = NSURLSession.sessionWithConfiguration(NSURLSessionConfiguration.ephemeralSessionConfiguration)
+        val task = session.dataTaskWithRequest(request) { _, response, _ -> next.resume((response as? NSHTTPURLResponse)?.statusCode in 200L..299L) }
         next.invokeOnCancellation { task.cancel() }
         task.resume()
         session.finishTasksAndInvalidate()

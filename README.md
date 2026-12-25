@@ -4,7 +4,7 @@ Instagram, YouTube, X, Facebook and Snapchat without Reels and Shorts. Free and 
 
 Each app opens its own mobile website full screen. Shortless removes the short-video feeds and suggested posts and leaves the rest: the people you follow, stories, messages, search, and ads.
 
-- **No account, no tracking.** You sign in on the sites themselves. Time spent is counted on your phone and stays there.
+- **No account with us.** You sign in on the sites themselves. Time spent is counted on your phone and stays there. Once a day the app tells us it was used, without who you are or what you open; a switch in Settings turns that off ([privacy](PRIVACY.md)).
 - **Every filter is a switch.** Hold an app on the home screen to change its filters. YouTube keeps its Home feed and suggested videos until you switch them off.
 - **Links still work.** A Short or a reel a friend sends you opens as a single video.
 

@@ -32,7 +32,7 @@ text = "Instagram, YouTube and other social apps without Reels and Shorts."
 source = {"name": "Shortless", "identifier": "tech.opena.sanscroll.source", "website": "https://opena.tech/shortless",
   "apps": [{"name": "Shortless", "bundleIdentifier": "tech.opena.sanscroll", "developerName": "opena.tech", "subtitle": "Social apps without the endless feed",
     "localizedDescription": text, "iconURL": "https://raw.githubusercontent.com/fjenn/shortless/main/brand/icon.png", "tintColor": "#14150F", "category": "social",
-    "versions": [{"version": v, "buildVersion": e["B"], "date": datetime.date.today().isoformat(), "localizedDescription": "First release.",
+    "versions": [{"version": v, "buildVersion": e["B"], "date": datetime.date.today().isoformat(), "localizedDescription": "Counts how many people use the app, without knowing who. A switch in Settings turns it off.",
       "downloadURL": f"{e['URL']}/Shortless-{v}.ipa", "size": os.path.getsize(ipa), "minOSVersion": "17.0", "sha256": hashlib.sha256(open(ipa, "rb").read()).hexdigest()}],
     "appPermissions": {"entitlements": [], "privacy": {
       "NSCameraUsageDescription": "Lets you take a photo or video to post or send.",

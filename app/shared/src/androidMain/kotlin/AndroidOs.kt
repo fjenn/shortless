@@ -120,6 +120,7 @@ private class AndroidOs(private val app: Context) : Os {
     private val pages = mutableSetOf<AndroidPage>()
     private var options: Intent? = null
 
+    override val name = "android"
     override val debug = app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
 
     override val version: String get() = app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: ""
@@ -319,6 +320,8 @@ private class AndroidOs(private val app: Context) : Os {
     }
 
     override suspend fun fetch(url: String, maxBytes: Int): ByteArray? = withContext(Dispatchers.IO) { download(url, maxBytes) }
+
+    override suspend fun post(url: String, json: String): Boolean = withContext(Dispatchers.IO) { upload(url, json) }
 
     override fun isSigned(data: ByteArray, signature: ByteArray, publicKey: ByteArray): Boolean =
         runCatching { Ed25519Verify(publicKey).verify(signature, data) }.isSuccess
@@ -529,6 +532,21 @@ private fun download(url: String, maxBytes: Int): ByteArray? = runCatching {
         connection.disconnect()
     }
 }.getOrNull()
+
+private fun upload(url: String, json: String): Boolean = runCatching {
+    val connection = URL(url).openConnection() as HttpURLConnection
+    try {
+        connection.connectTimeout = 15_000
+        connection.readTimeout = 15_000
+        connection.requestMethod = "POST"
+        connection.doOutput = true
+        connection.setRequestProperty("Content-Type", "application/json")
+        connection.outputStream.use { it.write(json.toByteArray()) }
+        connection.responseCode in 200..299
+    } finally {
+        connection.disconnect()
+    }
+}.getOrDefault(false)
 
 /** Holds the page's long-lived web view and refreshes it on a pull from the top. */
 @SuppressLint("ViewConstructor")

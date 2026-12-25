@@ -5,6 +5,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -117,6 +118,18 @@ fun SettingsScreen(
             RowDivider(start = 16.dp)
             LinkRow(stringResource(Res.string.licenses), onLicenses)
         }
+        Spacer(Modifier.height(24.dp))
+        Group {
+            Row(
+                Modifier.toggleable(settings.countUse, role = Role.Switch, onValueChange = settings::allowCount)
+                    .fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(Res.string.count_use), Modifier.weight(1f).padding(end = 12.dp), style = Theme.text(16.sp), color = Theme.colors.ink)
+                Toggle(settings.countUse)
+            }
+        }
+        Footer(stringResource(Res.string.count_use_note))
         Footer(stringResource(Res.string.version, version))
     }
     if (confirmSignOut) {
